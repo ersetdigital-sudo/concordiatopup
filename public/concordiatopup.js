@@ -20,7 +20,7 @@ const SITE = {
 
 /* Metode bayar. fee: persen dari total, atau flat. Dibulatkan ke atas. */
 const PAY_METHODS = [
-  { id: 'qris',      name: 'QRIS',             desc: 'Semua e-wallet & m-banking', mark: 'QR', color: '#121212', fee: { type: 'flat', value: 0 } }
+  { id: 'qris',      name: 'QRIS',             desc: 'Semua e-wallet', mark: 'QR', color: '#121212', fee: { type: 'flat', value: 0 } }
 ];
 
 
@@ -657,23 +657,29 @@ function PageHome(view) {
 
   view.innerHTML = `
 
-  <section class="cc" aria-labelledby="h1"><div class="cc__in">
-    <div class="cc__txt">
-      <p class="cc__pill"><span></span>Game, pulsa, dan tagihan dalam satu tempat</p>
-      <h1 id="h1">Semua isi ulang, <em>kompak</em> di satu kasir.</h1>
-      <p class="cc__sub">Pilih layanan, isi ID atau nomor tujuan, lalu bayar pakai QRIS. Harga tampil sebelum kamu bayar, tanpa biaya admin.</p>
-      <div class="cc__cta"><a class="cc__btn cc__btn--main" href="/topup">Top Up Game ${ui('arrow', 18)}</a><a class="cc__btn" href="/isi-ulang">Pulsa &amp; Tagihan</a></div>
-      <ul class="cc__facts"><li><b>${GAMES.length}</b>game</li><li><b>${PPOB.filter(x => !x.postpaid).length}</b>layanan harian</li><li><b>Rp0</b>biaya admin</li></ul>
+  <section class="ch" aria-labelledby="h1"><div class="ch__in">
+    <div class="ch__txt">
+      <p class="ch__pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="#FFB020"/></svg>Top Up Game, Pulsa &amp; Tagihan</p>
+      <h1 id="h1">Top Up Game<br>Lebih <span>Cepat,</span><br><span class="ch__u">Mudah &amp; Aman<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M2 14C80 4 200 2 298 9" fill="none" stroke="#FFB020" stroke-width="5" stroke-linecap="round"/></svg></span>.</h1>
+      <p class="ch__sub">Semua kebutuhan isi ulang kamu, kompak di satu tempat.</p>
+      <ul class="ch__feat"><li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h8l10 10-8 8L3 11z"/><circle cx="8" cy="8" r="1.500"/></svg></i><span><b>Harga di Depan</b>Tampil sebelum bayar</span></li><li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.400 9 8 11 4.600-2 8-6 8-11V5z"/><path d="m8.500 12 2.500 2.500 4.500-5"/></svg></i><span><b>Bayar QRIS</b>Semua e-wallet</span></li><li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H5l-1 4z"/><path d="M8 9h8M8 12h5"/></svg></i><span><b>Cek Status</b>Pakai nomor invoice</span></li></ul>
+      <div class="ch__cta"><a class="ch__btn ch__btn--main" href="/topup">Top Up Game Sekarang ${ui('arrow', 18)}</a><a class="ch__btn" href="#h-how"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#1F3FE0"/><path d="M10 8v8l6-4z" fill="#fff"/></svg>Lihat Cara Pesan</a></div>
     </div>
-    <div class="cc__card" aria-hidden="true">${(() => { const g = GAMES.find(x => x.id === 'mlbb'), p = Catalog.product(g, 'd3') || g.products[0]; return `
-      <div class="cc__card-h"><span>Ringkasan pesanan</span><i>Contoh</i></div>
-      <img src="/banner/mlbb.webp" alt="" width="464" height="194">
-      <dl><div><dt>Game</dt><dd>${esc(g.name)}</dd></div><div><dt>Item</dt><dd>${esc(p.name)}</dd></div><div><dt>Bayar</dt><dd>QRIS</dd></div><div class="cc__tot"><dt>Total</dt><dd>${rp(p.price)}</dd></div></dl>
-      <ol><li class="is-on">Isi ID</li><li class="is-on">Pilih item</li><li>Bayar</li></ol>`; })()}</div>
-  </div></section>
+    <img class="ch__art" src="/hero/char.webp" alt="" width="412" height="570">
+    <div class="ch__card">${(() => { const g = GAMES.find(x => x.id === 'mlbb'), p = Catalog.product(g, 'd3') || g.products[0]; return `
+      <div class="ch__card-h"><b>Rincian Pesanan</b><span>Game</span></div>
+      <img src="/hero/card-mlbb.webp" alt="${esc(g.name)}" width="428" height="130">
+      <dl><div><dt>Item</dt><dd>${esc(p.name)}</dd></div><div><dt>Metode Bayar</dt><dd>QRIS</dd></div><div class="ch__tot"><dt>Total</dt><dd>${rp(p.price)}</dd></div></dl>
+      <a class="ch__buy" href="${Catalog.href(g, p.id)}">Beli Sekarang ${ui('arrow', 18)}</a>`; })()}</div>
+  </div>
+  <div class="ch__games"><div><h2>Game Populer</h2><p>Top up game favoritmu sekarang.</p></div>
+    <ul>${['mlbb', 'ff', 'pubg', 'genshin', 'hok', 'roblox'].map(id => GAMES.find(g => g.id === id)).filter(Boolean).map(g => `<li><a href="${Catalog.href(g)}" aria-label="${esc(g.name)}"><img src="/hero/t-${g.id}.webp" alt="" width="108" height="66"></a></li>`).join('')}<li><a class="ch__all" href="/topup">Lihat Semua Game ${ui('arrow', 16)}</a></li></ul>
+  </div>
+  <ul class="ch__stats"><li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="12" rx="6"/><path d="M7 11v4M5 13h4M16 12h.1M18 14h.1"/></svg></i><span><b>${GAMES.length} Game</b>Siap diisi</span></li><li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg></i><span><b>200+</b>Pilihan nominal</span></li><li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></i><span><b>Rp0</b>Biaya admin</span></li><li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.400 9 8 11 4.600-2 8-6 8-11V5z"/><path d="m8.500 12 2.500 2.500 4.500-5"/></svg></i><span><b>Tanpa Akun</b>Cukup simpan invoice</span></li></ul>
+  </section>
 
   <section class="ccg" aria-labelledby="h-pop"><div class="wrap">
-    <div class="ccg__head"><div><h2 id="h-pop">Game Populer</h2><p>Pilih game, isi ID akunmu, beres.</p></div><a href="/topup">Lihat Semua ${ui('arrow', 18)}</a></div>
+    <div class="ccg__head"><div><h2 id="h-pop">Daftar Game</h2><p>Pilih game, isi ID akunmu, beres.</p></div><a href="/topup">Lihat Semua ${ui('arrow', 18)}</a></div>
     <ul>${['mlbb', 'ff', 'pubg', 'genshin', 'hok', 'roblox', 'codm', 'magicchess'].map(id => GAMES.find(g => g.id === id)).filter(Boolean).map(g => `<li><a href="${Catalog.href(g)}"><img src="/banner/${g.id}.webp" alt="" width="464" height="194" loading="lazy"><span><b>${esc(g.name)}</b><em>${rp(minPrice(g))}</em></span></a></li>`).join('')}</ul>
   </div></section>
 
@@ -1139,7 +1145,7 @@ function PageNotFound(view) {
 
     <div class="top__in">${logoFull()}
     <nav class="top__links" aria-label="Navigasi utama">${LINKS.map(l => `<a href="${l[2]}" data-nav="${l[0]}">${l[1]}</a>`).join('')}</nav>
-    <div class="top__r"><button type="button" class="top__find" data-open-palette aria-label="Cari layanan atau game (Ctrl+K)">${ui('search', 18)}<span>Cari layanan</span><kbd>Ctrl K</kbd></button>
+    <div class="top__r"><button type="button" class="top__find" data-open-palette aria-label="Cari layanan atau game (Ctrl+K)">${ui('search', 18)}<span>Cari game atau layanan...</span><kbd>Ctrl K</kbd></button>
       <a class="btn btn--accent btn--sm top__cta" href="/isi-ulang"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M14 1 4 14h7l-2 9 11-14h-7z" fill="currentColor"/></svg>Mulai Pesan</a>
       <details class="mnav"><summary aria-label="Menu"><i></i></summary><nav aria-label="Menu">${[...LINKS, ['help', 'Bantuan', '/bantuan']].map(l => `<a href="${l[2].replace('#', '')}" data-nav="${l[0]}">${l[1]}</a>`).join('')}</nav></details></div></div>`;
   function footer() {
