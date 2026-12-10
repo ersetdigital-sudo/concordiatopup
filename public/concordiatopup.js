@@ -663,7 +663,7 @@ function PageHome(view) {
       <h1 id="h1">Top Up Game<br>Lebih <span>Cepat,</span><br><span class="ch__u">Mudah &amp; Aman<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M2 14C80 4 200 2 298 9" fill="none" stroke="#FFB020" stroke-width="5" stroke-linecap="round"/></svg></span>.</h1>
       <p class="ch__sub">Semua kebutuhan isi ulang kamu, kompak di satu tempat.</p>
       <ul class="ch__feat"><li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h8l10 10-8 8L3 11z"/><circle cx="8" cy="8" r="1.500"/></svg></i><span><b>Harga di Depan</b>Tampil sebelum bayar</span></li><li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.400 9 8 11 4.600-2 8-6 8-11V5z"/><path d="m8.500 12 2.500 2.500 4.500-5"/></svg></i><span><b>Bayar QRIS</b>Semua e-wallet</span></li><li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H5l-1 4z"/><path d="M8 9h8M8 12h5"/></svg></i><span><b>Cek Status</b>Pakai nomor invoice</span></li></ul>
-      <div class="ch__cta"><a class="ch__btn ch__btn--main" href="/topup">Top Up Game Sekarang ${ui('arrow', 18)}</a><a class="ch__btn" href="#h-how"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#1F3FE0"/><path d="M10 8v8l6-4z" fill="#fff"/></svg>Lihat Cara Pesan</a></div>
+      <div class="ch__cta"><a class="ch__btn ch__btn--main" href="/topup">Top Up Game Sekarang ${ui('arrow', 18)}</a><a class="ch__btn" href="/cara-pesan"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#1F3FE0"/><path d="M10 8v8l6-4z" fill="#fff"/></svg>Lihat Cara Pesan</a></div>
     </div>
     <img class="ch__art" src="/hero/char.webp" alt="" width="412" height="570">
     <div class="ch__card">${(() => { const g = GAMES.find(x => x.id === 'mlbb'), p = Catalog.product(g, 'd3') || g.products[0]; return `
@@ -1073,6 +1073,7 @@ const Router = {
     { re: /^\/topup\/([\w-]+)$/, nav: 'game', fn: (v, p, q) => PageService(v, 'game', p[0], q) },
     { re: /^\/pesanan$/, nav: 'pesanan', title: 'Cek Transaksi', fn: (v, p, q) => PageOrders(v, q) },
     { re: /^\/pesanan\/([\w-]+)$/, nav: 'pesanan', title: 'Detail Transaksi', fn: (v, p) => PageOrder(v, p[0]) },
+    { re: /^\/cara-pesan$/, nav: '', title: 'Cara Pesan', fn: v => PageHowTo(v) },
     { re: /^\/bantuan(?:\/(\w+))?$/, nav: 'help', title: 'Bantuan', fn: (v, p) => PageHelp(v, p[0]) }
   ],
   parse() {
@@ -1128,6 +1129,48 @@ const Router = {
     this.go();
   }
 };
+
+function PageHowTo(view) {
+  const I = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  const ic = {
+    pick: I('<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>'),
+    id: I('<rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="12" r="2.500"/><path d="M14 10h4M14 14h3"/>'),
+    tag: I('<path d="M3 3h8l10 10-8 8L3 11z"/><circle cx="8" cy="8" r="1.500"/>'),
+    qr: I('<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 14v7h-7M17 21v-1"/>'),
+    inv: I('<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>')
+  };
+  const FLOW = {
+    game: [['pick', 'Pilih game', 'Buka menu Top Up Game, lalu pilih game yang mau diisi.', 'Mobile Legends'],
+      ['id', 'Isi ID akun', 'Masukkan User ID (dan Zone ID atau Server kalau diminta). Cek di profil game.', '12345678 (1234)'],
+      ['tag', 'Pilih nominal', 'Pilih jumlah diamond atau item. Harga tampil di depan, tanpa biaya admin.', '59 Diamonds'],
+      ['qr', 'Bayar pakai QRIS', 'Scan QRIS dari e-wallet atau m-banking, lalu tekan Saya Sudah Bayar.', 'QRIS · semua e-wallet'],
+      ['inv', 'Simpan invoice', 'Admin mengecek pembayaranmu. Pantau statusnya di Cek Transaksi.', 'CCD251211…']],
+    ppob: [['pick', 'Pilih layanan', 'Buka Isi Ulang & Tagihan: pulsa, paket data, token PLN, atau e-wallet.', 'Pulsa'],
+      ['id', 'Isi nomor tujuan', 'Masukkan nomor HP, nomor meter PLN, atau nomor akun e-wallet dengan teliti.', '0812 3456 7890'],
+      ['tag', 'Pilih nominal', 'Pilih nominal yang dibutuhkan. Total bayar terlihat sebelum lanjut.', 'Pulsa Rp50.000'],
+      ['qr', 'Bayar pakai QRIS', 'Scan QRIS, bayar sesuai total, lalu tekan Saya Sudah Bayar.', 'QRIS · semua e-wallet'],
+      ['inv', 'Simpan invoice', 'Admin mengecek pembayaranmu. Pantau statusnya di Cek Transaksi.', 'CCD251211…']]
+  };
+  const steps = k => FLOW[k].map((s, i) => `<li class="hw__step"><span class="hw__n">${i + 1}</span><div class="hw__body"><i>${ic[s[0]]}</i><h3>${s[1]}</h3><p>${s[2]}</p><code>${s[3]}</code></div></li>`).join('');
+  const STATUS = [['Menunggu Pembayaran', 'Pesanan dibuat, QRIS siap dibayar. Batas bayar 24 jam.', 'wait'], ['Diproses', 'Kamu sudah menekan Saya Sudah Bayar, admin mengecek dana masuk.', 'proc'], ['Berhasil', 'Item atau saldo sudah dikirim ke tujuan.', 'ok'], ['Gagal / Dibatalkan', 'Pembayaran tidak ditemukan, batal, atau lewat batas waktu.', 'bad']];
+  view.innerHTML = `
+  <section class="hw"><div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Beranda</a>${ui('chevR', 14)}<span aria-current="page">Cara Pesan</span></nav>
+    <div class="hw__head"><p class="hw__pill">Panduan singkat</p><h1>Cara pesan di Concordia</h1><p>Lima langkah, tanpa daftar akun. Pilih jenis pesananmu.</p>
+      <div class="hw__tabs" role="tablist">${[['game', 'Top Up Game'], ['ppob', 'Pulsa & Tagihan']].map((x, i) => `<button type="button" role="tab" data-k="${x[0]}" aria-selected="${!i}">${x[1]}</button>`).join('')}</div></div>
+    <ol class="hw__steps" id="hw-steps">${steps('game')}</ol>
+    <div class="hw__grid">
+      <section class="hw__card"><h2>Arti status pesanan</h2><ul class="hw__status">${STATUS.map(s => `<li class="is-${s[2]}"><b>${s[0]}</b><span>${s[1]}</span></li>`).join('')}</ul></section>
+      <section class="hw__card hw__card--tips"><h2>Biar lancar</h2><ul>${['Cek ulang ID atau nomor tujuan sebelum bayar. Salah tujuan tidak bisa ditarik.', 'Bayar sesuai total yang tertulis di invoice.', 'Simpan nomor invoice untuk cek status kapan saja.', 'Belum dibayar? Pesanan bisa kamu batalkan sendiri.'].map(x => `<li>${ui('check', 18)}<span>${x}</span></li>`).join('')}</ul></section>
+    </div>
+    <div class="hw__cta"><div><h2>Siap pesan?</h2><p>Mulai dari game favoritmu atau kebutuhan harian.</p></div><div class="hw__cta-b"><a class="hw__btn hw__btn--main" href="/topup">Top Up Game ${ui('arrow', 18)}</a><a class="hw__btn" href="/isi-ulang">Pulsa &amp; Tagihan</a></div></div>
+  </div></section>`;
+  const list = view.querySelector('#hw-steps');
+  view.querySelectorAll('.hw__tabs button').forEach(b => b.addEventListener('click', () => {
+    view.querySelectorAll('.hw__tabs button').forEach(x => x.setAttribute('aria-selected', String(x === b)));
+    list.innerHTML = steps(b.dataset.k);
+  }));
+}
 
 function PageNotFound(view) {
   setTitle('Halaman tidak ditemukan');

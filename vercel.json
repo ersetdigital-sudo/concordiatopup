@@ -12,7 +12,7 @@
   ],
   "rewrites": [
     {
-      "source": "/:page(topup|isi-ulang|pesanan|bantuan)/:rest*",
+      "source": "/:page(topup|isi-ulang|pesanan|bantuan|cara-pesan)/:rest*",
       "destination": "/"
     },
     {
