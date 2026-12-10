@@ -217,7 +217,7 @@ function ui(name, size) {
 
 function logoMark(size) {
   const s = size || 36;
-  return `<svg class="logo__mark" viewBox="0 0 48 48" width="${s}" height="${s}" aria-hidden="true" focusable="false"><rect width="48" height="48" rx="13" fill="#1F3FE0"/><circle cx="19" cy="24" r="9" fill="none" stroke="#fff" stroke-width="4.500"/><circle cx="29" cy="24" r="9" fill="none" stroke="#FFB020" stroke-width="4.500"/></svg>`;
+  return `<svg class="logo__mark" viewBox="0 0 48 48" width="${s}" height="${s}" aria-hidden="true" focusable="false"><defs><linearGradient id="ccLg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3D5CFF"/><stop offset="1" stop-color="#1530C2"/></linearGradient></defs><rect width="48" height="48" rx="14" fill="url(#ccLg)"/><path d="M32.500 15.500A12 12 0 1 0 32.500 32.500" fill="none" stroke="#fff" stroke-width="6.500" stroke-linecap="round"/><path d="M28.500 19.500 38 24l-9.500 4.500z" fill="#FFB020" stroke="#FFB020" stroke-width="2.500" stroke-linejoin="round"/></svg>`;
 }
 
 function logoFull() {
