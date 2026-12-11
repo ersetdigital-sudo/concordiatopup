@@ -658,6 +658,7 @@ function PageHome(view) {
   view.innerHTML = `
 
   <section class="ch" aria-labelledby="h1"><div class="ch__in">
+    <img class="ch__mchar" src="/hero/m-char.webp" alt="" width="285" height="455">
     <div class="ch__txt">
       <p class="ch__pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="#FFB020"/></svg>Top Up Game, Pulsa &amp; Tagihan</p>
       <h1 id="h1">Top Up Game<br>Lebih <span>Cepat,</span><br><span class="ch__u">Mudah &amp; Aman<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M2 14C80 4 200 2 298 9" fill="none" stroke="#FFB020" stroke-width="5" stroke-linecap="round"/></svg></span>.</h1>
@@ -667,8 +668,9 @@ function PageHome(view) {
     </div>
     <img class="ch__art ch__art--wide" src="/hero/art2.webp" alt="Top up Mobile Legends, Free Fire, PUBG Mobile, dan Genshin Impact di Concordia" width="1150" height="440">
   </div>
-  <div class="ch__games"><div><h2>Game Populer</h2><p>Top up game favoritmu sekarang.</p></div>
-    <ul>${['mlbb', 'ff', 'pubg', 'genshin', 'hok', 'roblox'].map(id => GAMES.find(g => g.id === id)).filter(Boolean).map(g => `<li><a href="${Catalog.href(g)}" aria-label="${esc(g.name)}"><img src="/hero/t-${g.id}.webp" alt="" width="108" height="66"></a></li>`).join('')}<li><a class="ch__all" href="/topup">Lihat Semua Game ${ui('arrow', 16)}</a></li></ul>
+  <a class="ch__promo" href="/topup"><b>Top Up<br>Game Favoritmu<br>di <span>Concordia</span></b><img src="/hero/m-cards.webp" alt="" width="400" height="227"></a>
+  <div class="ch__games"><div><h2>Game Populer</h2><p>Top up game favoritmu sekarang.</p><a class="ch__more" href="/topup">Lihat Semua ${ui('arrow', 16)}</a></div>
+    <ul>${['mlbb', 'ff', 'pubg', 'genshin', 'hok', 'roblox'].map(id => GAMES.find(g => g.id === id)).filter(Boolean).map(g => `<li><a href="${Catalog.href(g)}" aria-label="${esc(g.name)}"><img src="/hero/t-${g.id}.webp" alt="" width="108" height="66"><span>${esc(g.name)}</span></a></li>`).join('')}<li><a class="ch__all" href="/topup">Lihat Semua Game ${ui('arrow', 16)}</a></li></ul>
   </div>
   <ul class="ch__stats"><li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="12" rx="6"/><path d="M7 11v4M5 13h4M16 12h.1M18 14h.1"/></svg></i><span><b>${GAMES.length} Game</b>Siap diisi</span></li><li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg></i><span><b>200+</b>Pilihan nominal</span></li><li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></i><span><b>Rp0</b>Biaya admin</span></li><li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.400 9 8 11 4.600-2 8-6 8-11V5z"/><path d="m8.500 12 2.500 2.500 4.500-5"/></svg></i><span><b>Tanpa Akun</b>Cukup simpan invoice</span></li></ul>
   </section>
