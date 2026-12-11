@@ -665,12 +665,7 @@ function PageHome(view) {
       <ul class="ch__feat"><li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h8l10 10-8 8L3 11z"/><circle cx="8" cy="8" r="1.500"/></svg></i><span><b>Harga di Depan</b>Tampil sebelum bayar</span></li><li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.400 9 8 11 4.600-2 8-6 8-11V5z"/><path d="m8.500 12 2.500 2.500 4.500-5"/></svg></i><span><b>Bayar QRIS</b>Semua e-wallet</span></li><li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H5l-1 4z"/><path d="M8 9h8M8 12h5"/></svg></i><span><b>Cek Status</b>Pakai nomor invoice</span></li></ul>
       <div class="ch__cta"><a class="ch__btn ch__btn--main" href="/topup">Top Up Game Sekarang ${ui('arrow', 18)}</a><a class="ch__btn" href="/cara-pesan"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#1F3FE0"/><path d="M10 8v8l6-4z" fill="#fff"/></svg>Lihat Cara Pesan</a></div>
     </div>
-    <img class="ch__art" src="/hero/char.webp" alt="" width="412" height="570">
-    <div class="ch__card">${(() => { const g = GAMES.find(x => x.id === 'mlbb'), p = Catalog.product(g, 'd3') || g.products[0]; return `
-      <div class="ch__card-h"><b>Rincian Pesanan</b><span>Game</span></div>
-      <img src="/hero/card-mlbb.webp" alt="${esc(g.name)}" width="428" height="130">
-      <dl><div><dt>Item</dt><dd>${esc(p.name)}</dd></div><div><dt>Metode Bayar</dt><dd>QRIS</dd></div><div class="ch__tot"><dt>Total</dt><dd>${rp(p.price)}</dd></div></dl>
-      <a class="ch__buy" href="${Catalog.href(g, p.id)}">Beli Sekarang ${ui('arrow', 18)}</a>`; })()}</div>
+    <img class="ch__art ch__art--wide" src="/hero/art2.webp" alt="Top up Mobile Legends, Free Fire, PUBG Mobile, dan Genshin Impact di Concordia" width="1150" height="440">
   </div>
   <div class="ch__games"><div><h2>Game Populer</h2><p>Top up game favoritmu sekarang.</p></div>
     <ul>${['mlbb', 'ff', 'pubg', 'genshin', 'hok', 'roblox'].map(id => GAMES.find(g => g.id === id)).filter(Boolean).map(g => `<li><a href="${Catalog.href(g)}" aria-label="${esc(g.name)}"><img src="/hero/t-${g.id}.webp" alt="" width="108" height="66"></a></li>`).join('')}<li><a class="ch__all" href="/topup">Lihat Semua Game ${ui('arrow', 16)}</a></li></ul>
