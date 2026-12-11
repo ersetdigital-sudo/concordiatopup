@@ -1529,3 +1529,4 @@ header.top,#top{border-bottom:1px solid #DCE3F7!important}
 @media (max-width:767px){.ch__games li img{width:100%!important;max-width:64px;height:auto!important}.ch__games li a span{font-size:12px}}
 .ch__games li a{height:100%!important;justify-content:flex-start!important}
 .ch__games li a span{min-height:2.5em;display:flex!important;align-items:center;justify-content:center}
+.ch__games li a.ch__all{justify-content:center!important;align-content:center}
